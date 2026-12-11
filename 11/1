@@ -1,0 +1,26 @@
+use std::env;
+use std::fs;
+use regex::Regex;
+
+fn main() {
+    let filename = env::args().nth(1).expect("Give an input file");
+    let contents = fs::read_to_string(filename).expect("could not read file");
+    let lines = contents.lines();
+
+    let mut number: i64 = 2026;
+
+    for line in lines {
+        number = runline(number, line);
+    }
+}
+
+fn runline(acc: i64, line: &str) -> i64{
+    let re = Regex::new(r"<|>").unwrap();
+    println!("{}", line);
+    if re.find(line).unwrap().as_str().len() > 0 {
+        println!("found < or >");
+    }
+    println!("{}", acc);
+
+    return acc;
+}
